@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 
-class CounterViewModel: ViewModel() {
+class CounterStateViewModel: ViewModel() {
     var counterState by mutableStateOf(0)
     fun incrementCounter(){
         counterState++
