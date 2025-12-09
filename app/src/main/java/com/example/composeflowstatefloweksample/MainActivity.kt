@@ -6,7 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -27,7 +29,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ComposeFlowStateFlowEksampleTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                   CounterScreen(modifier = Modifier.padding(innerPadding))
+                   CounterScreenState(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -35,12 +37,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun CounterScreen(
+fun CounterScreenState(
     modifier: Modifier = Modifier,
     counterViewModel: CounterViewModel = viewModel(),
 ) {
     Column(
         modifier = modifier
+
             .fillMaxSize()
             .padding(16.dp),
         verticalArrangement = Arrangement.Center,
@@ -48,20 +51,24 @@ fun CounterScreen(
 
     ) {
         Text(text = "Counter: ${counterViewModel.counterState}")
-        Button(
-            modifier = Modifier.width(200.dp),
-            onClick = { counterViewModel.incrementCounter() }) {
-            Text("Increment")
-        }
-        Button(
-            modifier = Modifier.width(200.dp),
-            onClick = { counterViewModel.decrementCounter() }) {
-            Text("Decrement")
-        }
-        Button(
-            modifier = Modifier.width(200.dp),
-            onClick = { counterViewModel.resetCounter() }) {
-            Text("Reset")
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ){
+            Button(
+                onClick = { counterViewModel.incrementCounter() }) {
+                Text("Increment")
+            }
+            Button(
+                onClick = { counterViewModel.decrementCounter() }) {
+                Text("Decrement")
+            }
+            Button(
+                onClick = { counterViewModel.resetCounter() }) {
+                Text("Reset")
+            }
         }
     }
 }
